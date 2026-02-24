@@ -1,0 +1,27 @@
+{
+  "name": "my-dutch-teacher",
+  "version": "1.0.0",
+  "description": "A web application for learning Dutch vocabulary through interactive flashcards",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "start:api": "npm run start --workspace=apps/api",
+    "start:web": "npm run start --workspace=apps/web-client",
+    "build:api": "npm run build --workspace=apps/api",
+    "build:web": "npm run build --workspace=apps/web-client",
+    "build:shared": "npm run build --workspace=libs/shared",
+    "build:all": "npm run build:shared && npm run build:api && npm run build:web"
+  },
+  "keywords": [
+    "dutch",
+    "language-learning",
+    "flashcards",
+    "angular",
+    "nestjs"
+  ],
+  "author": "",
+  "license": "MIT"
+}

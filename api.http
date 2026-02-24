@@ -1,0 +1,51 @@
+### Get all flashcards
+GET http://localhost:3000/api/flashcards
+
+### Get random quiz flashcards
+GET http://localhost:3000/api/flashcards/random/quiz
+
+### Create a new flashcard
+POST http://localhost:3000/api/flashcards
+Content-Type: application/json
+
+{
+  "dutch": "sap",
+  "english": "juice",
+  "category": "food"
+}
+
+### ===========================================
+### CONVERSATION ENDPOINTS
+### ===========================================
+
+### Start a conversation (beginner level)
+POST http://localhost:3000/api/conversation/message
+Content-Type: application/json
+
+{
+  "message": "Hallo, ik wil Nederlands leren!",
+  "level": "beginner"
+}
+
+### Continue a conversation (include history)
+POST http://localhost:3000/api/conversation/message
+Content-Type: application/json
+
+{
+  "conversationId": "your-conversation-id",
+  "message": "Hoe zeg ik 'thank you' in het Nederlands?",
+  "level": "beginner",
+  "history": [
+    { "role": "user", "content": "Hallo!" },
+    { "role": "assistant", "content": "Hallo! Welkom! [Hello! Welcome!] Hoe gaat het met jou? [How are you?]" }
+  ]
+}
+
+### Intermediate level conversation
+POST http://localhost:3000/api/conversation/message
+Content-Type: application/json
+
+{
+  "message": "Kun je me vertellen over Nederlandse cultuur?",
+  "level": "intermediate"
+}
